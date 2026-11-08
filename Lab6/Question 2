@@ -1,0 +1,72 @@
+#include <iostream>
+using namespace std;
+
+void displayLine();
+int getScore();
+double getAverage(int total);
+void displayGrade(double ave);
+
+void displayLine()
+{
+	cout << "------------------------------" << endl;
+	cout << "------------------------------" << endl;
+}
+
+int getScore()
+{
+	int score;
+	cout << "Enter score: ";
+	cin >> score;
+
+	while (score < 0 || score > 100)
+	{
+		cout << "!!! INVALID SCORE" << endl;
+		cout << "Enter score: ";
+		cin >> score;
+	}
+	return score;
+}
+
+double getAverage(int total)
+{
+	double ave;
+	ave = total / 5.0;
+	return ave;
+}
+
+void displayGrade(double ave)
+{
+	char grade;
+	if (ave >= 80)
+		grade = 'A';
+	else if (ave >= 65)
+		grade = 'B';
+	else if (ave >= 50)
+		grade = 'C';
+	else if (ave >= 40)
+		grade = 'D';
+	else
+		grade = 'F';
+
+	cout << "The average grade is " << grade << endl;
+}
+int main()
+{
+	int score, total = 0;
+	double ave;
+	cout << "Find Average for 5 Scores" << endl;
+	displayLine();
+
+	for (int i = 0;i < 5;i++)
+	{
+		score = getScore();
+		total = total + score;
+	}
+	
+	ave = getAverage(total);
+	cout << "The average score is " << ave << endl;
+
+	displayGrade(ave);
+	displayLine();
+	return 0;
+}
