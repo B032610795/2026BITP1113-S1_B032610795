@@ -1,0 +1,71 @@
+#include <iostream>
+using namespace std;
+
+void getPopulation(int&);
+void annualBirth(int&);
+void annualDeath(int&);
+void getYears(int&);
+void calcPopulation(int&, int, int);
+
+void getPopulation(int& population)
+{
+	cout << "Enter size of population (Minimum 2): ";
+	cin >> population;
+
+	while (population <= 1)
+	{
+		cout << "Invalid Population." << endl;
+		cout << "Enter size of population (Minimum 2): ";
+		cin >> population;
+	}
+}
+
+void annualBirth(int& birth)
+{
+	cout << "Enter approximate number of births (Annually): ";
+	cin >> birth;
+
+}
+
+void annualDeath(int& death)
+{
+	cout << "Enter approximate number of deaths (Annually): ";
+	cin >> death;
+}
+
+void getYears(int& year)
+{
+	cout << "Enter number of projected years (Minimum 1): ";
+	cin >> year;
+
+	while (year < 1)
+	{
+		cout << "Invalid Year." << endl;
+		cout << "Enter number of projected years (Minimum 1): ";
+		cin >> year;
+	}
+}
+
+void calcPopulation(int& population, int birth, int death)
+{
+	double birthRate, deathRate;
+	birthRate = static_cast <double> (birth) / population;
+	deathRate = static_cast <double> (death) / population;
+	population = static_cast <int> (population * (1 + birthRate) * (1 - deathRate));
+}
+
+int main()
+{
+	int population, birth, death, years;
+
+	getPopulation(population);
+	annualBirth(birth);
+	annualDeath(death);
+	getYears(years);
+
+	for (int i = 1; i <= years; i++)
+	{
+		calcPopulation(population, birth, death);
+		cout << "Projected population of Year " << i << " is " << population << endl;
+	}
+}
