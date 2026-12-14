@@ -68,4 +68,5 @@ int main()
 		calcPopulation(population, birth, death);
 		cout << "Projected population of Year " << i << " is " << population << endl;
 	}
+	return 0;
 }
